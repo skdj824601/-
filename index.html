@@ -87,6 +87,44 @@
         opacity: 1;
       }
     }
+
+    /* ⭐️ 스크롤리텔링 · 패럴랙스 + 실험적 몰입형 레이어 효과 ⭐️ */
+    .scrolly-card {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1), transform 760ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease;
+    }
+    .scrolly-card.is-in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .card-depth-stage {
+      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .card-cursor-glow {
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 232, 194, 0.18), rgba(255, 255, 255, 0.04) 42%, transparent 72%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+    .card-media-box:not(.bg-white):hover .card-cursor-glow {
+      opacity: 1;
+    }
+    .card-ui-float {
+      transform: translate3d(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px), 0);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scrolly-card {
+        opacity: 1;
+        transform: none;
+        transition: border-color 300ms ease;
+      }
+      .card-depth-stage, .card-ui-float {
+        transform: none !important;
+      }
+    }
   </style>
 
   <!-- ⭐️ [인쇄 시 백지 0장 및 웹 요소 철통 방어 스타일] ⭐️ -->
@@ -129,8 +167,8 @@
       class="fixed inset-0 z-[90] bg-[#0C0A09] flex flex-col justify-between overflow-hidden transform translate-y-0 transition-transform duration-[850ms] ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform select-none"
     >
       <!-- 커버 배경 순차 전환 이미지 & 건축 제도 라인 오버레이 -->
-      <img src="assets/renders/3_여성의류매장(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-65 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
-      <img src="assets/renders/2_카페입구(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <img src="assets/renders/2_카페입구(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-65 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <img src="assets/renders/3_여성의류매장(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
       <img src="assets/renders/4_헬스팝업스토어3.png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
       <img src="assets/renders/5_건담팝업스토어.png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#0C0A09]/65 via-[#0C0A09]/45 to-[#0C0A09]/75 pointer-events-none"></div>
@@ -148,7 +186,7 @@
       <!-- 상단 메타 바 -->
       <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 pt-8 sm:pt-10 flex items-center justify-between text-[10px] sm:text-xs font-mono tracking-[0.22em] text-stone-400 uppercase">
         <span class="truncate">Spatial Design &amp; Interior Architecture</span>
-        <span class="shrink-0 text-stone-300">Works 01 — 05</span>
+        <span class="shrink-0 text-stone-300">Works 01 — 04</span>
       </div>
 
       <!-- 중앙 타이틀 & 입장 버튼 -->
@@ -199,8 +237,8 @@
 
     <!-- ⭐️ [전체 화면 순차 전환 블러 배경 (배너 이미지 4종)] ⭐️ -->
     <div id="ambient-bg-slideshow" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0C0A09]">
-      <img src="assets/renders/3_여성의류매장(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-100 transition-opacity duration-[1500ms] ease-in-out" />
-      <img src="assets/renders/2_카페입구(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
+      <img src="assets/renders/2_카페입구(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-100 transition-opacity duration-[1500ms] ease-in-out" />
+      <img src="assets/renders/3_여성의류매장(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
       <img src="assets/renders/4_헬스팝업스토어3.png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
       <img src="assets/renders/5_건담팝업스토어.png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#0C0A09]/40 via-[#0C0A09]/22 to-[#0C0A09]/40"></div>
@@ -352,23 +390,23 @@
             <div
               role="button"
               tabindex="0"
-              onclick="scrollToProjectCard('proj-03-office')"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToProjectCard('proj-03-office');}"
-              title="클릭하여 여성 의류 매장 프로젝트로 이동"
-              aria-label="여성 의류 매장 프로젝트로 이동"
+              onclick="scrollToProjectCard('proj-02-residential')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToProjectCard('proj-02-residential');}"
+              title="클릭하여 베이커리 카페 프로젝트로 이동"
+              aria-label="베이커리 카페 프로젝트로 이동"
               class="group/slice absolute inset-0 overflow-hidden cursor-pointer transition-opacity duration-500 group-hover/gallery:opacity-55 hover:!opacity-100"
               style="clip-path: polygon(0 0, 30% 0, 20% 100%, 0 100%);"
             >
               <div class="absolute inset-y-0 left-0 w-[30%] overflow-hidden">
                 <img
-                  src="assets/renders/3_여성의류매장(밤).png"
-                  alt="여성 의류 매장 야간 뷰"
+                  src="assets/renders/2_카페입구(밤).png"
+                  alt="베이커리 카페 입구 야간 뷰"
                   class="w-full h-full object-cover object-center brightness-105 transition-transform duration-700 ease-out group-hover/slice:scale-[1.06]"
                 />
               </div>
               <span class="hidden md:inline-flex items-center gap-1 lg:gap-1.5 absolute bottom-3.5 left-3.5 px-2.5 lg:px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-stone-700/80 text-stone-200 group-hover/slice:text-white group-hover/slice:border-stone-400 text-[10.5px] lg:text-[11px] font-sans font-normal transition-all duration-300 pointer-events-none shadow-md">
-                <span class="font-mono text-[10px] text-stone-400">03</span>
-                <span>여성 의류 매장</span>
+                <span class="font-mono text-[10px] text-stone-400">01</span>
+                <span>베이커리 카페</span>
                 <span class="opacity-60 group-hover/slice:opacity-100 group-hover/slice:translate-y-0.5 transition-all">↓</span>
               </span>
             </div>
@@ -376,23 +414,23 @@
             <div
               role="button"
               tabindex="0"
-              onclick="scrollToProjectCard('proj-02-residential')"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToProjectCard('proj-02-residential');}"
-              title="클릭하여 베이커리 카페 프로젝트로 이동"
-              aria-label="베이커리 카페 프로젝트로 이동"
+              onclick="scrollToProjectCard('proj-03-office')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToProjectCard('proj-03-office');}"
+              title="클릭하여 여성 의류 매장 프로젝트로 이동"
+              aria-label="여성 의류 매장 프로젝트로 이동"
               class="group/slice absolute inset-0 overflow-hidden cursor-pointer transition-opacity duration-500 group-hover/gallery:opacity-55 hover:!opacity-100"
               style="clip-path: polygon(30% 0, 55% 0, 45% 100%, 20% 100%);"
             >
               <div class="absolute inset-y-0 left-[20%] w-[35%] overflow-hidden">
                 <img
-                  src="assets/renders/2_카페입구(밤).png"
-                  alt="베이커리 카페 입구 야간 뷰"
+                  src="assets/renders/3_여성의류매장(밤).png"
+                  alt="여성 의류 매장 야간 뷰"
                   class="w-full h-full object-cover object-center brightness-105 transition-transform duration-700 ease-out group-hover/slice:scale-[1.06]"
                 />
               </div>
               <span class="hidden md:inline-flex items-center gap-1 lg:gap-1.5 absolute bottom-3.5 left-[23%] px-2.5 lg:px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-stone-700/80 text-stone-200 group-hover/slice:text-white group-hover/slice:border-stone-400 text-[10.5px] lg:text-[11px] font-sans font-normal transition-all duration-300 pointer-events-none shadow-md">
                 <span class="font-mono text-[10px] text-stone-400">02</span>
-                <span>베이커리 카페</span>
+                <span>여성 의류 매장</span>
                 <span class="opacity-60 group-hover/slice:opacity-100 group-hover/slice:translate-y-0.5 transition-all">↓</span>
               </span>
             </div>
@@ -415,7 +453,7 @@
                 />
               </div>
               <span class="hidden md:inline-flex items-center gap-1 lg:gap-1.5 absolute bottom-3.5 left-[48%] px-2.5 lg:px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-stone-700/80 text-stone-200 group-hover/slice:text-white group-hover/slice:border-stone-400 text-[10.5px] lg:text-[11px] font-sans font-normal transition-all duration-300 pointer-events-none shadow-md">
-                <span class="font-mono text-[10px] text-stone-400">04</span>
+                <span class="font-mono text-[10px] text-stone-400">03</span>
                 <span>헬스 팝업스토어</span>
                 <span class="opacity-60 group-hover/slice:opacity-100 group-hover/slice:translate-y-0.5 transition-all">↓</span>
               </span>
@@ -439,7 +477,7 @@
                 />
               </div>
               <span class="hidden md:inline-flex items-center gap-1 lg:gap-1.5 absolute bottom-3.5 right-3.5 px-2.5 lg:px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md border border-stone-700/80 text-stone-200 group-hover/slice:text-white group-hover/slice:border-stone-400 text-[10.5px] lg:text-[11px] font-sans font-normal transition-all duration-300 pointer-events-none shadow-md">
-                <span class="font-mono text-[10px] text-stone-400">05</span>
+                <span class="font-mono text-[10px] text-stone-400">04</span>
                 <span>건담 팝업스토어</span>
                 <span class="opacity-60 group-hover/slice:opacity-100 group-hover/slice:translate-y-0.5 transition-all">↓</span>
               </span>
@@ -459,7 +497,7 @@
         <!-- 배너 하단 클릭 안내 바 -->
         <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-1">
           <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-stone-500">
-            Featured Night &amp; Interior Views · 03 / 02 / 04 / 05
+            Featured Night &amp; Interior Views · 01 / 02 / 03 / 04
           </span>
           <p class="text-center sm:text-right text-xs sm:text-sm font-sans font-light text-stone-300 tracking-wide">
             👆 이미지 클릭 시 해당 프로젝트로 넘어갑니다.
@@ -499,7 +537,7 @@
               <span class="bg-amber-400 text-stone-950 text-[10px] px-1.5 py-0.5 font-mono font-black shadow-sm">자율 설정</span>
             </button>
             <p id="portfolio-categories-summary" class="text-xs text-stone-400 font-mono hidden md:block">
-              <strong class="text-stone-200">포트폴리오 프로젝트 구분</strong>: 단독주택(1), 베이커리 카페(1), 여성 의류 매장(1), 헬스 팝업스토어(1), 건담 팝업스토어(1)
+              <strong class="text-stone-200">포트폴리오 프로젝트 구분</strong>: 베이커리 카페(1), 여성 의류 매장(1), 헬스 팝업스토어(1), 건담 팝업스토어(1)
             </p>
           </div>
         </div>
@@ -2026,101 +2064,8 @@
 
     let PROJECTS = [
   {
-    "id": "proj-01-vmd",
-    "number": "PROJECT 01",
-    "categoryTag": "상업 · 뷰티 & 헤어살롱",
-    "categoryName": "상업 · 뷰티 & 헤어살롱",
-    "title": "프리미엄 헤어살롱 & 뷰티 라운지",
-    "designer": "오태환",
-    "year": "작업기간: 2일",
-    "area": "66.12㎡ (20py)",
-    "location": "프리미엄 헤어살롱 & 뷰티 공간 기획",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "Gemini",
-      "ChatGPT"
-    ],
-    "concept": "본 이미지는 실내건축산업기사 실기문제를 기반으로 한 포트폴리오 샘플입니다.\n- 평면도(Auto CAD)\n- 천장도(Auto CAD)\n- 입면도(Auto CAD)\n- 투시도(SketchUp)\n- 실시간렌더링(D5RENDER)\n-AI렌더링 리터치(제미나이)",
-    "features": [
-      "리셉션-경대 시술대-샴푸실-조색실 기능별 조닝 및 고객/디자이너 1,500mm 분리 동선",
-      "고연색성(CRI 92+) 다운라이트 및 샴푸실 눈부심 차단 간접 코브 조명(3000K) 계획",
-      "내화학성 인조대리석 상판 및 실리콘 방수 가스켓 히든 결구 디테일"
-    ],
-    "materials": [
-      "Warm Beige Stucco",
-      "Natural Oak Wood",
-      "Low-Glare Cove LED",
-      "Chemical-resistant Marble"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "3D 하이퍼리얼 주간 메인 투시도",
-        "desc": "살롱 전체의 공간감과 웜 베이지 톤앤매너, 정갈한 경대 레이아웃을 한눈에 담아낸 대표 메인 투시도입니다. 공간에 들어선 고객이 느낄 편안하고 세련된 미니멀 살롱 무드를 사실적으로 전달합니다.",
-        "image": "assets/user_drawings/salon_render_01.png",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "3D 야간 조명 씬 (Night Ambience View)",
-        "desc": "일몰 후 살롱 내부의 감성적인 조도 연출을 시각화한 씬입니다. 경대 거울의 백라이트 간접등과 샴푸실 코브 조명이 어둠 속에서 은은한 온기를 발산하며, 프라이빗하고 편안한 야간 힐링 살롱 무드를 자아냅니다.",
-        "image": "assets/user_drawings/salon_render_02.png",
-        "isCustom": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "S = 1:50",
-        "desc": "출입구의 리셉션 카운터와 대기 라운지를 시작으로, 메인 경대(스타일링 존), 프라이빗 샴푸실, 약제 조색실을 유기적으로 조닝 배치한 평면 계획입니다. 고객 이동 동선과 헤어 디자이너의 작업 동선이 서로 겹치지 않도록 통로 폭을 여유롭게 확보하여 쾌적한 살롱 환경을 구축했습니다.",
-        "image": "assets/user_drawings/salon_floor_plan.png",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "S = 1:50",
-        "desc": "시술 경대 존에는 레일 조명 및 고연색성 매립형 다운라이트를 배치하고, 샴푸실은 고객 눈부심을 차단하기 위한 간접 라인 조명을 적용한 천장 설계입니다. 아늑한 살롱 무드 연출과 함께 정돈된 천장미를 완성했습니다.",
-        "image": "assets/user_drawings/salon_ceiling_plan.png",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Elevation Plan - Styling Zone)",
-        "scale": "S = 1:30",
-        "desc": "A 입면도는 전면 출입구 및 카운터 라인을 설계하였으며, B 입면도는 웜 베이지 벽면 위 아치형 백라이트 경대 거울과 스타일링 체어가 조화된 메인 경대 존의 수직 입면 마감을 시각화했습니다.",
-        "image": "assets/user_drawings/salon_elevation_plan.png",
-        "enabled": true,
-        "isCustom": true,
-        "isDefault": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 부분상세도 (Section Detail)",
-        "scale": "S = 1:10",
-        "desc": "샴푸실 하부 급배수 배관 매립 단면 및 경대 카운터 상판 방수 디테일을 정밀 축척으로 상세화한 도면입니다.",
-        "image": "assets/cad/p1_detail.svg?v=6",
-        "enabled": false,
-        "isCustom": false,
-        "isDefault": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
     "id": "proj-02-residential",
-    "number": "PROJECT 02",
+    "number": "PROJECT 01",
     "categoryTag": "상업 공간 · 베이커리 카페",
     "categoryName": "상업 공간 · 베이커리 카페",
     "title": "베이커리 카페 공간 설계",
@@ -2227,7 +2172,7 @@
   },
   {
     "id": "proj-03-office",
-    "number": "PROJECT 03",
+    "number": "PROJECT 02",
     "categoryTag": "상업 공간 · 여성 의류 매장",
     "categoryName": "상업 공간 · 여성 의류 매장",
     "title": "여성 의류 매장 공간 설계",
@@ -2370,7 +2315,7 @@
   },
   {
     "id": "proj-04-furniture",
-    "number": "PROJECT 04",
+    "number": "PROJECT 03",
     "categoryTag": "상업 공간 · 헬스 팝업스토어",
     "categoryName": "상업 공간 · 헬스 팝업스토어",
     "title": "헬스 팝업스토어 공간 설계",
@@ -2550,7 +2495,7 @@
   },
   {
     "id": "proj-05-gundam",
-    "number": "PROJECT 05",
+    "number": "PROJECT 04",
     "categoryTag": "상업 공간 · 건담 팝업스토어",
     "categoryName": "상업 공간 · 건담 팝업스토어",
     "title": "건담 팝업스토어 공간 설계",
@@ -2658,9 +2603,8 @@
     let currentActiveMediaIndex = 0;
     let currentActiveView = 'render'; // 'render' or drawing.id
     let currentActiveRenderIndex = 0;
-    let currentUploadProjectId = 'proj-01-vmd';
+    let currentUploadProjectId = 'proj-02-residential';
     let currentUploadTab = 'drawings'; // 'drawings' or 'renders'
-    const cardMediaIndexMap = {};
 
     // 프로젝트 메인 썸네일 getter 헬퍼
     function getProjectThumbnail(p) {
@@ -2722,6 +2666,7 @@
     function scrollToProjectCard(projectId) {
       const card = document.getElementById(`project-card-${projectId}`);
       if (!card) return;
+      card.classList.add('is-in-view');
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       card.classList.add('ring-2', 'ring-amber-400', 'border-amber-400');
       setTimeout(() => {
@@ -2729,7 +2674,118 @@
       }, 1600);
     }
 
-    function cycleProjectCardMedia(projectId, delta = 1) {
+    const cardMediaIndexMap = {};
+    const cardMediaAnimToken = {};
+    const cardImageCache = {};
+    let scrollyObserver = null;
+    let parallaxRafPending = false;
+
+    function updateCardScrollParallax() {
+      parallaxRafPending = false;
+      const vh = window.innerHeight || 800;
+      const center = vh * 0.5;
+      document.querySelectorAll('[id^="card-media-box-"]').forEach((box) => {
+        const id = box.id.replace('card-media-box-', '');
+        const wrap = document.getElementById(`card-parallax-wrap-${id}`);
+        if (!wrap) return;
+        const is2D = box.classList.contains('bg-white');
+        if (is2D) {
+          wrap.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          return;
+        }
+        const rect = box.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > vh + 100) return;
+        const cardCenter = rect.top + rect.height * 0.5;
+        const norm = Math.max(-1, Math.min(1, (cardCenter - center) / (vh * 0.75)));
+        const offsetY = (norm * -14).toFixed(2);
+        wrap.style.transform = `translate3d(0, ${offsetY}px, 0) scale(1.07)`;
+      });
+    }
+
+    function scheduleCardScrollParallax() {
+      if (parallaxRafPending) return;
+      parallaxRafPending = true;
+      requestAnimationFrame(updateCardScrollParallax);
+    }
+
+    function refreshScrollytellingCards() {
+      const cards = document.querySelectorAll('.scrolly-card');
+      if (!cards.length) return;
+      if (scrollyObserver) scrollyObserver.disconnect();
+      if ('IntersectionObserver' in window) {
+        scrollyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in-view');
+              scrollyObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        const vh = window.innerHeight || 800;
+        cards.forEach((card) => {
+          const r = card.getBoundingClientRect();
+          if (r.top < vh * 0.96) {
+            card.classList.add('is-in-view');
+          } else {
+            scrollyObserver.observe(card);
+          }
+        });
+      } else {
+        cards.forEach((card) => card.classList.add('is-in-view'));
+      }
+      scheduleCardScrollParallax();
+    }
+
+    function initScrollytellingParallax() {
+      if (!window.__scrollyParallaxBound) {
+        window.__scrollyParallaxBound = true;
+        window.addEventListener('scroll', scheduleCardScrollParallax, { passive: true });
+        window.addEventListener('resize', scheduleCardScrollParallax, { passive: true });
+      }
+      refreshScrollytellingCards();
+    }
+
+    function handleCardDepthMove(e, projectId) {
+      const box = document.getElementById(`card-media-box-${projectId}`);
+      if (!box) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;   // -1 .. 1
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;   // -1 .. 1
+      const is2D = box.classList.contains('bg-white');
+      const maxTilt = is2D ? 1.4 : 3.4;
+      box.style.setProperty('--rx', `${(-ny * maxTilt).toFixed(2)}deg`);
+      box.style.setProperty('--ry', `${(nx * maxTilt).toFixed(2)}deg`);
+      box.style.setProperty('--px', nx.toFixed(3));
+      box.style.setProperty('--py', ny.toFixed(3));
+      box.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+      box.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+    }
+
+    function handleCardDepthLeave(projectId) {
+      const box = document.getElementById(`card-media-box-${projectId}`);
+      if (!box) return;
+      box.style.setProperty('--rx', '0deg');
+      box.style.setProperty('--ry', '0deg');
+      box.style.setProperty('--px', '0');
+      box.style.setProperty('--py', '0');
+    }
+
+    function loadCardMediaImage(src) {
+      if (!src) return Promise.resolve(null);
+      if (cardImageCache[src]) return cardImageCache[src];
+      cardImageCache[src] = new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => resolve(im.naturalWidth > 0 ? im : null);
+        im.onerror = () => resolve(null);
+        im.src = src;
+        if (im.complete && im.naturalWidth > 0) resolve(im);
+      });
+      return cardImageCache[src];
+    }
+
+    async function cycleProjectCardMedia(projectId, delta = 1) {
       const p = PROJECTS.find(item => item.id === projectId);
       if (!p) return;
       const mediaList = getProjectActiveMedia(p);
@@ -2739,36 +2795,110 @@
       const nextIdx = (curIdx + delta + mediaList.length) % mediaList.length;
       cardMediaIndexMap[projectId] = nextIdx;
 
+      const prevItem = mediaList[curIdx];
       const item = mediaList[nextIdx];
       const box = document.getElementById(`card-media-box-${projectId}`);
+      const outImg = document.getElementById(`card-thumb-out-${projectId}`);
       const img = document.getElementById(`card-thumb-${projectId}`);
+      const portalRing = document.getElementById(`card-portal-ring-${projectId}`);
       const nextBtn = document.getElementById(`card-next-btn-${projectId}`);
 
-      if (box) {
-        if (item.mediaType === '2d') {
-          box.classList.remove('bg-black');
-          box.classList.add('bg-white');
-        } else {
-          box.classList.remove('bg-white');
-          box.classList.add('bg-black');
-        }
-      }
-
-      if (img) {
-        img.src = item.image;
-        img.alt = item.title || p.title;
-        if (item.mediaType === '2d') {
-          img.classList.remove('object-cover');
-          img.classList.add('object-contain', 'p-2');
-        } else {
-          img.classList.remove('object-contain', 'p-2');
-          img.classList.add('object-cover');
-        }
-      }
+      const token = (cardMediaAnimToken[projectId] || 0) + 1;
+      cardMediaAnimToken[projectId] = token;
 
       if (nextBtn) {
         nextBtn.title = `다음 이미지로 넘기기 (${nextIdx + 1} / ${mediaList.length})`;
       }
+
+      const prevIs2D = !!(prevItem && prevItem.mediaType === '2d');
+      const nextIs2D = item.mediaType === '2d';
+      const outgoingSrc = (img && (img.currentSrc || img.src)) || (prevItem ? prevItem.image : '');
+
+      await loadCardMediaImage(item.image);
+      if (cardMediaAnimToken[projectId] !== token) return;
+
+      if (box) {
+        box.classList.toggle('bg-white', nextIs2D);
+        box.classList.toggle('bg-black', !nextIs2D);
+        scheduleCardScrollParallax();
+      }
+
+      if (!img || !outImg) {
+        if (img) {
+          img.className = `card-main-thumb relative z-[2] w-full h-full will-change-transform ${nextIs2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}`;
+          img.alt = item.title || p.title;
+          img.src = item.image;
+        }
+        return;
+      }
+
+      // 실험적 몰입형 레이어 전환 (3D 심도 후퇴 + 버튼 기점 아퍼처 포탈 확장)
+      outImg.style.transition = 'none';
+      outImg.className = `absolute inset-0 z-[1] w-full h-full pointer-events-none will-change-transform ${prevIs2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}`;
+      outImg.src = outgoingSrc;
+      outImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      outImg.style.opacity = '1';
+      outImg.style.filter = 'blur(0px) brightness(1)';
+
+      img.style.transition = 'none';
+      img.className = `card-main-thumb relative z-[2] w-full h-full will-change-transform ${nextIs2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}`;
+      img.alt = item.title || p.title;
+      img.src = item.image;
+      img.style.clipPath = 'circle(0% at 93% 50%)';
+      img.style.transform = 'scale(1.12)';
+      img.style.filter = 'blur(3px)';
+      img.style.opacity = '0.92';
+
+      if (portalRing) {
+        portalRing.style.transition = 'none';
+        portalRing.classList.remove('hidden');
+        portalRing.style.transform = 'translate(50%, -50%) scale(0.05)';
+        portalRing.style.opacity = '0.85';
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (cardMediaAnimToken[projectId] !== token) return;
+          const portalEase = 'transform 760ms cubic-bezier(0.19, 1, 0.22, 1), clip-path 760ms cubic-bezier(0.19, 1, 0.22, 1), opacity 760ms cubic-bezier(0.19, 1, 0.22, 1), filter 760ms cubic-bezier(0.19, 1, 0.22, 1)';
+
+          outImg.style.transition = portalEase;
+          outImg.style.transform = 'translate3d(-3%, 0, 0) scale(0.91)';
+          outImg.style.opacity = '0.2';
+          outImg.style.filter = 'blur(5px) brightness(0.45)';
+
+          img.style.transition = portalEase;
+          img.style.clipPath = 'circle(155% at 93% 50%)';
+          img.style.transform = 'scale(1)';
+          img.style.filter = 'blur(0px)';
+          img.style.opacity = '1';
+
+          if (portalRing) {
+            portalRing.style.transition = 'transform 760ms cubic-bezier(0.19, 1, 0.22, 1), opacity 760ms ease-out';
+            portalRing.style.transform = 'translate(50%, -50%) scale(2.8)';
+            portalRing.style.opacity = '0';
+          }
+
+          setTimeout(() => {
+            if (cardMediaAnimToken[projectId] !== token) return;
+            outImg.classList.add('hidden');
+            outImg.style.transition = '';
+            outImg.style.transform = '';
+            outImg.style.opacity = '';
+            outImg.style.filter = '';
+            img.style.transition = '';
+            img.style.clipPath = '';
+            img.style.transform = '';
+            img.style.filter = '';
+            img.style.opacity = '';
+            if (portalRing) {
+              portalRing.classList.add('hidden');
+              portalRing.style.transition = '';
+              portalRing.style.transform = '';
+              portalRing.style.opacity = '';
+            }
+          }, 780);
+        });
+      });
     }
 
     function openCardActiveModal(projectId) {
@@ -2802,37 +2932,60 @@
         const is2D = curMedia.mediaType === '2d';
 
         return `
-        <div id="project-card-${p.id}" class="scroll-mt-24 bg-stone-900/90 backdrop-blur-md border border-stone-800 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-stone-600">
+        <div id="project-card-${p.id}" class="scrolly-card scroll-mt-24 bg-stone-900/90 backdrop-blur-md border border-stone-800 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-stone-600">
           <div 
             id="card-media-box-${p.id}"
             onclick="openCardActiveModal('${p.id}')"
-            class="card-media-box lg:col-span-7 relative aspect-[16/10] ${is2D ? 'bg-white' : 'bg-black'} cursor-pointer group overflow-hidden"
+            onmousemove="handleCardDepthMove(event, '${p.id}')"
+            onmouseleave="handleCardDepthLeave('${p.id}')"
+            class="card-media-box lg:col-span-7 relative aspect-[16/10] ${is2D ? 'bg-white' : 'bg-black'} cursor-pointer group overflow-hidden transition-colors duration-500"
           >
-            <img
-              id="card-thumb-${p.id}"
-              src="${curMedia.image}"
-              alt="${curMedia.title || p.title}"
-              class="card-main-thumb w-full h-full ${is2D ? 'object-contain p-2' : 'object-cover'}"
-            />
+            <div class="card-depth-stage absolute inset-0">
+              <div id="card-parallax-wrap-${p.id}" class="absolute inset-0 will-change-transform transition-transform duration-75 ease-out">
+                <img
+                  id="card-thumb-out-${p.id}"
+                  src=""
+                  alt=""
+                  aria-hidden="true"
+                  class="hidden absolute inset-0 z-[1] w-full h-full pointer-events-none will-change-transform"
+                />
+                <img
+                  id="card-thumb-${p.id}"
+                  src="${curMedia.image}"
+                  alt="${curMedia.title || p.title}"
+                  class="card-main-thumb relative z-[2] w-full h-full will-change-transform ${is2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}"
+                />
+              </div>
+            </div>
+
+            <!-- 인터랙티브 마우스 스포트라이트 & 포탈 전환 웨이브 -->
+            <div id="card-cursor-glow-${p.id}" aria-hidden="true" class="card-cursor-glow absolute inset-0 z-[3] pointer-events-none"></div>
+            <div
+              id="card-portal-ring-${p.id}"
+              aria-hidden="true"
+              class="hidden absolute right-[7%] top-1/2 z-[4] w-[85%] aspect-square rounded-full border-2 border-amber-200/70 shadow-[0_0_50px_rgba(255,235,190,0.45)] pointer-events-none"
+            ></div>
 
             <!-- ⭐️ 이미지 위 단정한 단일 배지: 프로젝트 번호 & 분류 (불필요 배지 전면 제거) ⭐️ -->
-            <div class="absolute top-3 left-3 z-10 pointer-events-none">
+            <div class="card-ui-float absolute top-3 left-3 z-10 pointer-events-none">
               <span id="card-badge-${p.id}" class="px-2.5 py-1 text-[11px] sm:text-xs font-mono font-semibold uppercase bg-stone-950/90 backdrop-blur-md text-stone-100 border border-stone-700/60 shadow-md pointer-events-auto">
                 ${p.number} · ${p.categoryName}
               </span>
             </div>
 
             ${activeMediaList.length > 1 ? `
-              <button
-                type="button"
-                id="card-next-btn-${p.id}"
-                onclick="event.stopPropagation(); cycleProjectCardMedia('${p.id}', 1)"
-                title="다음 이미지로 넘기기 (${curMediaIdx + 1} / ${activeMediaList.length})"
-                aria-label="${p.title} 다음 이미지 보기"
-                class="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 hover:bg-stone-100 text-stone-100 hover:text-stone-950 border border-white/30 hover:border-white backdrop-blur-md shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
-              >
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-              </button>
+              <div class="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 z-20">
+                <button
+                  type="button"
+                  id="card-next-btn-${p.id}"
+                  onclick="event.stopPropagation(); cycleProjectCardMedia('${p.id}', 1)"
+                  title="다음 이미지로 넘기기 (${curMediaIdx + 1} / ${activeMediaList.length})"
+                  aria-label="${p.title} 다음 이미지 보기"
+                  class="card-ui-float inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 hover:bg-stone-100 text-stone-100 hover:text-stone-950 border border-white/30 hover:border-white backdrop-blur-md shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+                >
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
             ` : ''}
           </div>
 
@@ -2977,6 +3130,7 @@
         </div>
         `;
       }).join('');
+      refreshScrollytellingCards();
     }
 
     // ========================================================
@@ -8218,6 +8372,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       if (savedOrder && Array.isArray(savedOrder) && savedOrder.length > 0) {
         const restoredProjects = [];
         for (const id of savedOrder) {
+          if (id === 'proj-01-vmd' && !DEFAULT_PROJECTS.some(item => item.id === 'proj-01-vmd')) continue;
           let p = DEFAULT_PROJECTS.find(item => item.id === id);
           if (p) {
             p = JSON.parse(JSON.stringify(p));
@@ -8302,6 +8457,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           restoredProjects.push(p);
         }
         PROJECTS = restoredProjects;
+        updateProjectNumbers();
       } else {
         for (const p of PROJECTS) {
           const saved = await loadProjectCustomData(p.id);
@@ -8768,6 +8924,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
     initPortfolioMode();
     initAmbientBgSlideshow();
     initIntroCurtain();
+    initScrollytellingParallax();
   </script>
 
   <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
