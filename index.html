@@ -120,9 +120,94 @@
   <!-- ⭐️ 웹 전용 레이아웃 (인쇄 시 완전히 소멸) ⭐️ -->
   <!-- ========================================== -->
   <div id="web-layout">
+    <!-- ⭐️ [입장 전 전체 화면 커버 커튼 (버튼 클릭 시 위로 올라가며 포트폴리오 공개)] ⭐️ -->
+    <div
+      id="portfolio-intro-curtain"
+      role="dialog"
+      aria-modal="true"
+      aria-label="포트폴리오 입장 안내"
+      class="fixed inset-0 z-[90] bg-[#0C0A09] flex flex-col justify-between overflow-hidden transform translate-y-0 transition-transform duration-[850ms] ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform select-none"
+    >
+      <!-- 커버 배경 순차 전환 이미지 & 건축 제도 라인 오버레이 -->
+      <img src="assets/renders/3_여성의류매장(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-65 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <img src="assets/renders/2_카페입구(밤).png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <img src="assets/renders/4_헬스팝업스토어3.png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <img src="assets/renders/5_건담팝업스토어.png" alt="" aria-hidden="true" class="intro-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[3px] brightness-95 opacity-0 transition-opacity duration-[1500ms] ease-in-out pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0C0A09]/65 via-[#0C0A09]/45 to-[#0C0A09]/75 pointer-events-none"></div>
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 opacity-15 pointer-events-none"
+        style="background-image: linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 64px 64px;"
+      ></div>
+      <!-- 건축 도면 모서리 크롭 마크 -->
+      <div aria-hidden="true" class="hidden sm:block absolute top-6 left-6 w-6 h-6 border-t border-l border-stone-400/50 pointer-events-none"></div>
+      <div aria-hidden="true" class="hidden sm:block absolute top-6 right-6 w-6 h-6 border-t border-r border-stone-400/50 pointer-events-none"></div>
+      <div aria-hidden="true" class="hidden sm:block absolute bottom-6 left-6 w-6 h-6 border-b border-l border-stone-400/50 pointer-events-none"></div>
+      <div aria-hidden="true" class="hidden sm:block absolute bottom-6 right-6 w-6 h-6 border-b border-r border-stone-400/50 pointer-events-none"></div>
+
+      <!-- 상단 메타 바 -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 pt-8 sm:pt-10 flex items-center justify-between text-[10px] sm:text-xs font-mono tracking-[0.22em] text-stone-400 uppercase">
+        <span class="truncate">Spatial Design &amp; Interior Architecture</span>
+        <span class="shrink-0 text-stone-300">Works 01 — 05</span>
+      </div>
+
+      <!-- 중앙 타이틀 & 입장 버튼 -->
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900/85 border border-stone-700/80 text-stone-200 text-[11px] font-mono tracking-widest uppercase backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Junior Interior Architect · 오태환</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-stone-50 leading-[1.06] font-display drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          Logic in Design,<br />
+          <span class="font-normal text-stone-300">Precision in Drafting.</span>
+        </h2>
+
+        <div class="space-y-1.5">
+          <p class="text-base sm:text-xl font-medium text-stone-100 font-sans tracking-tight break-keep">
+            신입 실내건축 디자이너 오태환 포트폴리오
+          </p>
+          <p class="text-xs sm:text-sm text-stone-300 font-light break-keep">
+            주거·상업 공간 기획부터 2D CAD 실시도면, 3D 실시간 렌더링까지
+          </p>
+        </div>
+
+        <div class="pt-3 flex flex-col items-center gap-3">
+          <button
+            type="button"
+            id="intro-curtain-enter-btn"
+            onclick="dismissIntroCurtain()"
+            class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-stone-100 hover:bg-white text-stone-950 font-sans font-bold text-sm sm:text-base tracking-wide shadow-[0_12px_40px_rgba(0,0,0,0.7)] hover:shadow-[0_16px_50px_rgba(255,255,255,0.22)] transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+          >
+            <span>포트폴리오 보기</span>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-stone-950 text-stone-100 group-hover:-translate-y-0.5 transition-transform duration-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+            </span>
+          </button>
+          <span class="text-[11px] font-sans text-stone-400 tracking-wide">
+            버튼을 누르면 화면이 위로 올라가며 포트폴리오가 시작됩니다
+          </span>
+        </div>
+      </div>
+
+      <!-- 하단 푸터 메타 -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 sm:px-10 pb-8 sm:pb-10 flex items-center justify-between text-[10px] sm:text-xs font-mono tracking-[0.2em] text-stone-400 uppercase">
+        <span>2026 Portfolio Archive</span>
+        <span class="hidden sm:inline">AutoCAD · SketchUp · D5 Render · AI</span>
+      </div>
+    </div>
+
+    <!-- ⭐️ [전체 화면 순차 전환 블러 배경 (배너 이미지 4종)] ⭐️ -->
+    <div id="ambient-bg-slideshow" aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0C0A09]">
+      <img src="assets/renders/3_여성의류매장(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-100 transition-opacity duration-[1500ms] ease-in-out" />
+      <img src="assets/renders/2_카페입구(밤).png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
+      <img src="assets/renders/4_헬스팝업스토어3.png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
+      <img src="assets/renders/5_건담팝업스토어.png" alt="" class="ambient-bg-slide absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] brightness-110 opacity-0 transition-opacity duration-[1500ms] ease-in-out" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0C0A09]/40 via-[#0C0A09]/22 to-[#0C0A09]/40"></div>
+    </div>
 
     <!-- ⭐️ [최상단 포트폴리오 안내 띠 배너] ⭐️ -->
-    <div class="bg-black text-stone-200 text-xs py-2 px-6 border-b border-stone-800">
+    <div class="relative z-20 bg-black/80 backdrop-blur-sm text-stone-200 text-xs py-2 px-6 border-b border-stone-800">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs font-mono">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -135,7 +220,7 @@
     </div>
 
     <!-- Header -->
-    <header class="bg-stone-950/90 backdrop-blur-md border-b border-stone-800 py-3.5 sticky top-0 z-40">
+    <header class="bg-stone-950/85 backdrop-blur-md border-b border-stone-800 py-3.5 sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
         <div class="flex flex-col">
           <div class="flex items-center gap-2.5 cursor-pointer select-none" onclick="onSecretLogoClick()" title="KD Portfolio">
@@ -195,7 +280,7 @@
     </header>
 
     <!-- Hero Section (Modern Editorial 12-Col + Spotlight Diagonal Gallery) -->
-    <section class="bg-[#0C0A09]">
+    <section class="relative z-10 bg-[#0C0A09]/10">
       <!-- 상단 에디토리얼 2단 그리드: 좌측 대형 타이포그래피 / 우측 소개 및 액션 -->
       <div class="max-w-7xl mx-auto px-6 sm:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -205,14 +290,14 @@
               <span>Junior Interior Architect &amp; Spatial Designer Portfolio</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-stone-50 leading-[1.08] font-display">
+            <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-stone-50 leading-[1.08] font-display drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
               <span id="web-hero-title1">Logic in Design,</span> <br />
-              <span id="web-hero-title2" class="font-normal text-stone-400">Precision in Drafting.</span>
+              <span id="web-hero-title2" class="font-normal text-stone-300">Precision in Drafting.</span>
             </h1>
           </div>
 
           <div class="lg:col-span-5 space-y-5 lg:pb-1">
-            <p id="web-hero-desc" class="text-stone-300 text-sm sm:text-base font-light leading-relaxed whitespace-pre-line">
+            <p id="web-hero-desc" class="text-stone-100 text-sm sm:text-base font-light leading-relaxed whitespace-pre-line drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               신입 실내건축 디자이너 오태환의 입사지원 포트폴리오입니다.
               공간 기획 논리부터 정밀 2D CAD 실시도면, 3D 실시간 렌더링 및 디테일로 완성한 프로젝트를 확인하세요.
             </p>
@@ -384,9 +469,9 @@
     </section>
 
     <!-- 프로젝트 대형 쇼케이스 -->
-    <section id="portfolio" class="py-20 bg-[#141210] border-t border-stone-800">
+    <section id="portfolio" class="relative z-10 py-20 bg-[#141210]/20 border-t border-stone-800/70">
       <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
-        <div class="border-b border-stone-800 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="border-b border-stone-700/70 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
           <div>
             <span id="web-portfolio-badge" class="text-xs font-mono uppercase tracking-[0.25em] text-stone-400">Core Works</span>
             <h2 id="portfolio-section-title" class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-50 font-display mt-1">
@@ -426,9 +511,9 @@
     </section>
 
     <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
-    <section id="designer-profile" class="py-20 bg-[#0C0A09] border-t border-b border-stone-800">
+    <section id="designer-profile" class="relative z-10 py-20 bg-[#0C0A09]/20 border-t border-b border-stone-800/70">
       <div class="max-w-7xl mx-auto px-6 sm:px-8">
-        <div class="bg-stone-900 p-8 sm:p-12 border border-stone-800 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="bg-stone-900/90 backdrop-blur-md p-8 sm:p-12 border border-stone-800 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 text-xs font-mono uppercase text-stone-400">
               <span class="w-2 h-2 bg-stone-100"></span>
@@ -2570,6 +2655,7 @@
     let currentActiveRenderIndex = 0;
     let currentUploadProjectId = 'proj-01-vmd';
     let currentUploadTab = 'drawings'; // 'drawings' or 'renders'
+    const cardMediaIndexMap = {};
 
     // 프로젝트 메인 썸네일 getter 헬퍼
     function getProjectThumbnail(p) {
@@ -2638,6 +2724,64 @@
       }, 1600);
     }
 
+    function cycleProjectCardMedia(projectId, delta = 1) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+      const mediaList = getProjectActiveMedia(p);
+      if (mediaList.length <= 1) return;
+
+      const curIdx = cardMediaIndexMap[projectId] || 0;
+      const nextIdx = (curIdx + delta + mediaList.length) % mediaList.length;
+      cardMediaIndexMap[projectId] = nextIdx;
+
+      const item = mediaList[nextIdx];
+      const box = document.getElementById(`card-media-box-${projectId}`);
+      const img = document.getElementById(`card-thumb-${projectId}`);
+      const nextBtn = document.getElementById(`card-next-btn-${projectId}`);
+
+      if (box) {
+        if (item.mediaType === '2d') {
+          box.classList.remove('bg-black');
+          box.classList.add('bg-white');
+        } else {
+          box.classList.remove('bg-white');
+          box.classList.add('bg-black');
+        }
+      }
+
+      if (img) {
+        img.src = item.image;
+        img.alt = item.title || p.title;
+        if (item.mediaType === '2d') {
+          img.classList.remove('object-cover');
+          img.classList.add('object-contain', 'p-2');
+        } else {
+          img.classList.remove('object-contain', 'p-2');
+          img.classList.add('object-cover');
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.title = `다음 이미지로 넘기기 (${nextIdx + 1} / ${mediaList.length})`;
+      }
+    }
+
+    function openCardActiveModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) {
+        openModal(projectId, 'render', 0);
+        return;
+      }
+      const mediaList = getProjectActiveMedia(p);
+      const curIdx = Math.min(cardMediaIndexMap[projectId] || 0, Math.max(mediaList.length - 1, 0));
+      const item = mediaList[curIdx];
+      if (!item || item.mediaType === '3d') {
+        openModal(projectId, 'render', item ? (item.renderIndex || 0) : 0);
+      } else {
+        openModal(projectId, item.id);
+      }
+    }
+
     // ========================================================
     // ⭐️ [프로젝트 목록 메인 렌더링 (동적 도면 & 다중 렌더 반영)] ⭐️
     // ========================================================
@@ -2645,33 +2789,26 @@
       const listEl = document.getElementById('projects-list');
       listEl.innerHTML = PROJECTS.map((p, idx) => {
         const thumb = getProjectThumbnail(p);
-        const hoverDrawing = getProjectHoverDrawing(p);
         const activeDrawings = p.drawings.filter(d => d.enabled);
-        const rendersCount = p.renders ? p.renders.length : 1;
+        const activeMediaList = getProjectActiveMedia(p);
+        const curMediaIdx = Math.min(cardMediaIndexMap[p.id] || 0, Math.max(activeMediaList.length - 1, 0));
+        cardMediaIndexMap[p.id] = curMediaIdx;
+        const curMedia = activeMediaList[curMediaIdx] || { mediaType: '3d', image: thumb, title: p.title };
+        const is2D = curMedia.mediaType === '2d';
 
         return `
-        <div id="project-card-${p.id}" class="scroll-mt-24 bg-stone-900 border border-stone-800 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-stone-600">
+        <div id="project-card-${p.id}" class="scroll-mt-24 bg-stone-900/90 backdrop-blur-md border border-stone-800 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-stone-600">
           <div 
-            onclick="openModal('${p.id}', 'render', 0)"
-            class="lg:col-span-7 relative aspect-[16/10] bg-black cursor-pointer group overflow-hidden"
+            id="card-media-box-${p.id}"
+            onclick="openCardActiveModal('${p.id}')"
+            class="card-media-box lg:col-span-7 relative aspect-[16/10] ${is2D ? 'bg-white' : 'bg-black'} cursor-pointer group overflow-hidden"
           >
             <img
-              src="${thumb}"
-              alt="${p.title}"
-              class="w-full h-full object-cover transition-all duration-700 ease-out sm:group-hover:opacity-30 sm:group-hover:scale-103"
+              id="card-thumb-${p.id}"
+              src="${curMedia.image}"
+              alt="${curMedia.title || p.title}"
+              class="card-main-thumb w-full h-full ${is2D ? 'object-contain p-2' : 'object-cover'}"
             />
-            ${hoverDrawing ? `
-              <div class="hidden sm:flex absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-white items-center justify-center p-2 border-2 border-stone-800 shadow-inner">
-                <img 
-                  src="${hoverDrawing.image}" 
-                  alt="도면 투과 미리보기"
-                  class="w-full h-full object-contain"
-                />
-                <span class="absolute bottom-4 right-4 px-3 py-1 text-[11px] uppercase font-mono tracking-widest bg-stone-950 text-white border border-stone-800 font-bold shadow-md">
-                  📐 국가표준 도면 투과 (${hoverDrawing.title.split(' ')[0]} ${hoverDrawing.title.split(' ')[1] || ''})
-                </span>
-              </div>
-            ` : ''}
 
             <!-- ⭐️ 이미지 위 단정한 단일 배지: 프로젝트 번호 & 분류 (불필요 배지 전면 제거) ⭐️ -->
             <div class="absolute top-3 left-3 z-10 pointer-events-none">
@@ -2679,6 +2816,19 @@
                 ${p.number} · ${p.categoryName}
               </span>
             </div>
+
+            ${activeMediaList.length > 1 ? `
+              <button
+                type="button"
+                id="card-next-btn-${p.id}"
+                onclick="event.stopPropagation(); cycleProjectCardMedia('${p.id}', 1)"
+                title="다음 이미지로 넘기기 (${curMediaIdx + 1} / ${activeMediaList.length})"
+                aria-label="${p.title} 다음 이미지 보기"
+                class="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 hover:bg-stone-100 text-stone-100 hover:text-stone-950 border border-white/30 hover:border-white backdrop-blur-md shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+              >
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            ` : ''}
           </div>
 
           <div class="lg:col-span-5 p-5 sm:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
@@ -8548,8 +8698,71 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       if (modal) modal.classList.add('hidden');
     }
 
+    // ========================================================
+    // ⭐️ [배경 이미지 순차 전환 공용 엔진 (인트로 커버 & 전체 배경)] ⭐️
+    // ========================================================
+    function startSequentialBgSlideshow(selector, intervalMs, timerKey, activeClass = 'opacity-100') {
+      const slides = document.querySelectorAll(selector);
+      if (!slides || slides.length < 2) return;
+      if (window[timerKey]) clearInterval(window[timerKey]);
+      let currentIdx = 0;
+      window[timerKey] = setInterval(() => {
+        slides[currentIdx].classList.remove(activeClass);
+        slides[currentIdx].classList.add('opacity-0');
+        currentIdx = (currentIdx + 1) % slides.length;
+        slides[currentIdx].classList.remove('opacity-0');
+        slides[currentIdx].classList.add(activeClass);
+      }, intervalMs);
+    }
+
+    function initAmbientBgSlideshow() {
+      startSequentialBgSlideshow('#ambient-bg-slideshow .ambient-bg-slide', 5000, '__ambientBgTimer', 'opacity-100');
+    }
+
+    // ========================================================
+    // ⭐️ [입장 커버 커튼 제어 엔진 (클릭 시 위로 슬라이드 업)] ⭐️
+    // ========================================================
+    function initIntroCurtain() {
+      const curtain = document.getElementById('portfolio-intro-curtain');
+      if (!curtain) return;
+      document.body.classList.add('overflow-hidden');
+      window.__introCurtainDismissed = false;
+      startSequentialBgSlideshow('#portfolio-intro-curtain .intro-bg-slide', 4000, '__introCurtainTimer', 'opacity-65');
+      document.addEventListener('keydown', handleIntroCurtainKeydown);
+    }
+
+    function handleIntroCurtainKeydown(e) {
+      if (window.__introCurtainDismissed) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        dismissIntroCurtain();
+      }
+    }
+
+    function dismissIntroCurtain() {
+      if (window.__introCurtainDismissed) return;
+      window.__introCurtainDismissed = true;
+      if (window.__introCurtainTimer) {
+        clearInterval(window.__introCurtainTimer);
+        window.__introCurtainTimer = null;
+      }
+      document.removeEventListener('keydown', handleIntroCurtainKeydown);
+      document.body.classList.remove('overflow-hidden');
+
+      const curtain = document.getElementById('portfolio-intro-curtain');
+      if (!curtain) return;
+      curtain.classList.remove('translate-y-0');
+      curtain.classList.add('-translate-y-full', 'pointer-events-none');
+      curtain.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        curtain.classList.add('hidden');
+      }, 900);
+    }
+
     // 모드 초기화 실행
     initPortfolioMode();
+    initAmbientBgSlideshow();
+    initIntroCurtain();
   </script>
 
   <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
