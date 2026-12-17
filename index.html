@@ -2112,30 +2112,30 @@
     "renders": [
       {
         "id": "r1",
-        "title": "3D 베이커리 카페 메인 투시도 (주간)",
-        "desc": "노출 콘크리트 천장과 블랙·그레이·우드 톤의 조화, 편안한 분위기를 담은 베이커리 카페 주간 메인 투시도입니다.",
-        "image": "assets/renders/2_카페.png",
+        "title": "3D 베이커리 카페 입구 뷰 (야간)",
+        "desc": "야간 조명 아래 매장 입구와 전면 파사드의 따뜻한 분위기를 담아낸 뷰입니다.",
+        "image": "assets/renders/2_카페입구(밤).png",
         "isCustom": true
       },
       {
         "id": "r2",
-        "title": "3D 베이커리 카페 야간 조명 뷰",
-        "desc": "은은하고 편안한 야간 조도 연출과 공간 무드를 시뮬레이션한 뷰입니다.",
-        "image": "assets/renders/2_카페(밤).png",
-        "isCustom": true
-      },
-      {
-        "id": "r3",
         "title": "3D 베이커리 카페 입구 뷰 (주간)",
-        "desc": "매장 진입부 파사드와 입구 동선을 확인할 수 있는 주간 외관 뷰입니다.",
+        "desc": "자연광이 유입되는 낮 시간대 매장 진입부와 입구 동선을 담은 주간 뷰입니다.",
         "image": "assets/renders/2_카페입구.png",
         "isCustom": true
       },
       {
+        "id": "r3",
+        "title": "3D 베이커리 카페 주방·카운터 뷰 (야간)",
+        "desc": "은은한 야간 조도 아래 주방 카운터와 베이커리 쇼케이스, 홀 무드를 시뮬레이션한 뷰입니다.",
+        "image": "assets/renders/2_카페(밤).png",
+        "isCustom": true
+      },
+      {
         "id": "r4",
-        "title": "3D 베이커리 카페 입구 뷰 (야간)",
-        "desc": "야간 조명 아래 매장 입구의 따뜻한 분위기를 담아낸 외관 뷰입니다.",
-        "image": "assets/renders/2_카페입구(밤).png",
+        "title": "3D 베이커리 카페 주방·카운터 뷰 (주간)",
+        "desc": "노출 콘크리트 천장과 블랙·그레이·우드 톤, 주방 카운터가 어우러진 주간 메인 투시도입니다.",
+        "image": "assets/renders/2_카페.png",
         "isCustom": true
       }
     ],
@@ -2806,11 +2806,19 @@
       const outImg = document.getElementById(`card-thumb-out-${projectId}`);
       const img = document.getElementById(`card-thumb-${projectId}`);
       const portalRing = document.getElementById(`card-portal-ring-${projectId}`);
+      const prevWrap = document.getElementById(`card-prev-wrap-${projectId}`);
+      const prevBtn = document.getElementById(`card-prev-btn-${projectId}`);
       const nextBtn = document.getElementById(`card-next-btn-${projectId}`);
 
       const token = (cardMediaAnimToken[projectId] || 0) + 1;
       cardMediaAnimToken[projectId] = token;
 
+      if (prevWrap) {
+        prevWrap.classList.toggle('hidden', nextIdx === 0);
+      }
+      if (prevBtn) {
+        prevBtn.title = `이전 이미지로 돌아가기 (${nextIdx + 1} / ${mediaList.length})`;
+      }
       if (nextBtn) {
         nextBtn.title = `다음 이미지로 넘기기 (${nextIdx + 1} / ${mediaList.length})`;
       }
@@ -2838,6 +2846,9 @@
       }
 
       // 실험적 몰입형 레이어 전환 (3D 심도 후퇴 + 버튼 기점 아퍼처 포탈 확장)
+      const forward = delta >= 0;
+      const originX = forward ? '93%' : '7%';
+
       outImg.style.transition = 'none';
       outImg.className = `absolute inset-0 z-[1] w-full h-full pointer-events-none will-change-transform ${prevIs2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}`;
       outImg.src = outgoingSrc;
@@ -2849,15 +2860,17 @@
       img.className = `card-main-thumb relative z-[2] w-full h-full will-change-transform ${nextIs2D ? 'bg-white object-contain p-2' : 'bg-black object-cover'}`;
       img.alt = item.title || p.title;
       img.src = item.image;
-      img.style.clipPath = 'circle(0% at 93% 50%)';
+      img.style.clipPath = `circle(0% at ${originX} 50%)`;
       img.style.transform = 'scale(1.12)';
       img.style.filter = 'blur(3px)';
       img.style.opacity = '0.92';
 
       if (portalRing) {
         portalRing.style.transition = 'none';
+        portalRing.style.left = forward ? '' : '7%';
+        portalRing.style.right = forward ? '7%' : '';
         portalRing.classList.remove('hidden');
-        portalRing.style.transform = 'translate(50%, -50%) scale(0.05)';
+        portalRing.style.transform = forward ? 'translate(50%, -50%) scale(0.05)' : 'translate(-50%, -50%) scale(0.05)';
         portalRing.style.opacity = '0.85';
       }
 
@@ -2867,19 +2880,19 @@
           const portalEase = 'transform 760ms cubic-bezier(0.19, 1, 0.22, 1), clip-path 760ms cubic-bezier(0.19, 1, 0.22, 1), opacity 760ms cubic-bezier(0.19, 1, 0.22, 1), filter 760ms cubic-bezier(0.19, 1, 0.22, 1)';
 
           outImg.style.transition = portalEase;
-          outImg.style.transform = 'translate3d(-3%, 0, 0) scale(0.91)';
+          outImg.style.transform = forward ? 'translate3d(-3%, 0, 0) scale(0.91)' : 'translate3d(3%, 0, 0) scale(0.91)';
           outImg.style.opacity = '0.2';
           outImg.style.filter = 'blur(5px) brightness(0.45)';
 
           img.style.transition = portalEase;
-          img.style.clipPath = 'circle(155% at 93% 50%)';
+          img.style.clipPath = `circle(155% at ${originX} 50%)`;
           img.style.transform = 'scale(1)';
           img.style.filter = 'blur(0px)';
           img.style.opacity = '1';
 
           if (portalRing) {
             portalRing.style.transition = 'transform 760ms cubic-bezier(0.19, 1, 0.22, 1), opacity 760ms ease-out';
-            portalRing.style.transform = 'translate(50%, -50%) scale(2.8)';
+            portalRing.style.transform = forward ? 'translate(50%, -50%) scale(2.8)' : 'translate(-50%, -50%) scale(2.8)';
             portalRing.style.opacity = '0';
           }
 
@@ -2980,6 +2993,18 @@
             </div>
 
             ${activeMediaList.length > 1 ? `
+              <div id="card-prev-wrap-${p.id}" class="absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 z-20 ${curMediaIdx === 0 ? 'hidden' : ''}">
+                <button
+                  type="button"
+                  id="card-prev-btn-${p.id}"
+                  onclick="event.stopPropagation(); cycleProjectCardMedia('${p.id}', -1)"
+                  title="이전 이미지로 돌아가기 (${curMediaIdx + 1} / ${activeMediaList.length})"
+                  aria-label="${p.title} 이전 이미지 보기"
+                  class="card-ui-float inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-950/80 hover:bg-stone-100 text-stone-100 hover:text-stone-950 border border-white/30 hover:border-white backdrop-blur-md shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
+                >
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+              </div>
               <div class="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 z-20">
                 <button
                   type="button"
