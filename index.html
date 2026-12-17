@@ -109,10 +109,13 @@
       opacity: 1;
       transform: translateY(0) scale(1);
     }
-    .card-depth-stage {
-      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    .card-media-box {
+      transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, background-color 500ms ease;
       will-change: transform;
+    }
+    .card-depth-stage {
+      transform: none;
     }
     .card-cursor-glow {
       background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 232, 194, 0.18), rgba(255, 255, 255, 0.04) 42%, transparent 72%);
@@ -132,7 +135,7 @@
         transform: none;
         transition: border-color 300ms ease;
       }
-      .card-depth-stage, .card-ui-float {
+      .card-media-box, .card-depth-stage, .card-ui-float {
         transform: none !important;
       }
     }
@@ -2962,7 +2965,7 @@
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;   // -1 .. 1
       const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;   // -1 .. 1
       const is2D = box.classList.contains('bg-white');
-      const maxTilt = is2D ? 1.4 : 3.4;
+      const maxTilt = is2D ? 1.2 : 2.6;
       box.style.setProperty('--rx', `${(-ny * maxTilt).toFixed(2)}deg`);
       box.style.setProperty('--ry', `${(nx * maxTilt).toFixed(2)}deg`);
       box.style.setProperty('--px', nx.toFixed(3));
