@@ -125,6 +125,20 @@
         transform: none !important;
       }
     }
+
+    /* ⭐️ 인쇄 미리보기용 오프스크린 이미지 프리렌더링 상태 (display:none으로 인한 이미지 누락 방지) ⭐️ */
+    @media screen {
+      #print-area.is-preparing {
+        display: block !important;
+        position: fixed !important;
+        left: -20000px !important;
+        top: 0 !important;
+        width: 281mm !important;
+        opacity: 0.01 !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+      }
+    }
   </style>
 
   <!-- ⭐️ [인쇄 시 백지 0장 및 웹 요소 철통 방어 스타일] ⭐️ -->
@@ -318,7 +332,7 @@
     </header>
 
     <!-- Hero Section (Modern Editorial 12-Col + Spotlight Diagonal Gallery) -->
-    <section class="relative z-10 bg-[#0C0A09]/10">
+    <section class="relative z-10 bg-transparent">
       <!-- 상단 에디토리얼 2단 그리드: 좌측 대형 타이포그래피 / 우측 소개 및 액션 -->
       <div class="max-w-7xl mx-auto px-6 sm:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -507,7 +521,7 @@
     </section>
 
     <!-- 프로젝트 대형 쇼케이스 -->
-    <section id="portfolio" class="relative z-10 py-20 bg-[#141210]/20 border-t border-stone-800/70">
+    <section id="portfolio" class="relative z-10 py-20 bg-transparent">
       <div class="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
         <div class="bg-stone-950/75 backdrop-blur-xl border border-white/10 ring-1 ring-inset ring-white/5 rounded-2xl px-6 py-6 sm:px-8 sm:py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
@@ -552,7 +566,7 @@
     </section>
 
     <!-- 신입 디자이너 프로필 & 서류 다운로드 섹션 -->
-    <section id="designer-profile" class="relative z-10 py-20 bg-[#0C0A09]/20 border-t border-b border-stone-800/70">
+    <section id="designer-profile" class="relative z-10 py-20 bg-transparent">
       <div class="max-w-7xl mx-auto px-6 sm:px-8">
         <div class="bg-stone-900/90 backdrop-blur-md p-8 sm:p-12 border border-stone-800 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
@@ -3128,18 +3142,100 @@
     // ========================================================
     // ⭐️ [A4 다권 구성 PDF 생성 엔진: 단독 대형 뷰 & 충실한 1장 이력서] ⭐️
     // ========================================================
-    function generatePDF(type) {
+    function resolvePrintImgSrc(src) {
+      if (!src) return '';
+      if (/^(data:|blob:|https?:)/i.test(src)) return src;
+      try {
+        return encodeURI(decodeURI(src));
+      } catch (e) {
+        return encodeURI(src);
+      }
+    }
+
+    function updatePrintPrepBanner(visible, text) {
+      let banner = document.getElementById('print-prep-banner');
+      if (!visible) {
+        if (banner) banner.remove();
+        return;
+      }
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'print-prep-banner';
+        banner.className = 'fixed top-5 left-1/2 -translate-x-1/2 z-[99999] px-5 py-3 rounded-full bg-stone-950/95 text-stone-100 border border-amber-400/60 shadow-2xl text-xs font-mono font-bold flex items-center gap-2.5 backdrop-blur-md';
+        document.body.appendChild(banner);
+      }
+      banner.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span><span>${text}</span>`;
+    }
+
+    async function waitForPrintImages(containerEl, showProgress = true) {
+      const imgs = Array.from(containerEl.querySelectorAll('img')).filter(im => !!im.getAttribute('src'));
+      if (imgs.length === 0) return { total: 0, failed: 0 };
+
+      let done = 0;
+      let failed = 0;
+      const total = imgs.length;
+      if (showProgress && total > 1) {
+        updatePrintPrepBanner(true, `포트폴리오 북 인쇄용 고해상도 이미지 준비 중... (0 / ${total})`);
+      }
+
+      const loadOne = (imgEl) => new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          done++;
+          if (!ok) failed++;
+          if (showProgress && total > 1) {
+            updatePrintPrepBanner(true, `포트폴리오 북 인쇄용 고해상도 이미지 준비 중... (${done} / ${total})`);
+          }
+          resolve();
+        };
+
+        const checkAndDecode = () => {
+          const ok = imgEl.complete && imgEl.naturalWidth > 0;
+          if (!ok) {
+            finish(false);
+            return;
+          }
+          if (typeof imgEl.decode === 'function') {
+            imgEl.decode().then(() => finish(true)).catch(() => finish(true));
+          } else {
+            finish(true);
+          }
+        };
+
+        if (imgEl.complete) {
+          checkAndDecode();
+        } else {
+          imgEl.addEventListener('load', checkAndDecode, { once: true });
+          imgEl.addEventListener('error', () => finish(false), { once: true });
+        }
+      });
+
+      const timeoutPromise = new Promise(resolve => setTimeout(resolve, 25000));
+      await Promise.race([Promise.all(imgs.map(loadOne)), timeoutPromise]);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 120))));
+      return { total, failed };
+    }
+
+    async function generatePDF(type) {
+      if (window.__isGeneratingPdf) return;
+      window.__isGeneratingPdf = true;
+
       const printArea = document.getElementById('print-area');
       const dynamicStyle = document.getElementById('dynamic-print-style');
       
+      try {
       if (type === 'portfolio') {
         dynamicStyle.innerHTML = `
           @media print {
             @page { size: A4 landscape; margin: 8mm; }
+            * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
-            #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #print-prep-banner { display: none !important; }
+            #print-area { position: static !important; left: auto !important; top: auto !important; opacity: 1 !important; display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: white !important; }
+            #print-area img { display: block !important; max-width: 100% !important; }
             .print-card-page {
               width: 100% !important;
               height: 188mm !important;
@@ -3248,8 +3344,11 @@
                       <!-- 16:10 와이드 썸네일 프리뷰 이미지 -->
                       <div class="w-full aspect-[16/10] bg-stone-950 border border-stone-200 overflow-hidden mb-2">
                         <img 
-                          src="${thumbImg}" 
+                          src="${resolvePrintImgSrc(thumbImg)}" 
                           alt="${p.title}" 
+                          loading="eager"
+                          decoding="sync"
+                          style="width: 100%; height: 100%; object-fit: cover; display: block;"
                           class="w-full h-full object-cover" 
                         />
                       </div>
@@ -3304,7 +3403,7 @@
                   <div class="bg-white border border-stone-200 p-2 flex gap-2.5 items-center shadow-xs hover:border-stone-900 transition-all" style="height: ${cardHeight}; box-sizing: border-box;">
                     <!-- 좌측 썸네일 & 번호 배지 -->
                     <div class="w-[48mm] h-full shrink-0 bg-stone-950 overflow-hidden relative border border-stone-200">
-                      <img src="${thumbImg}" alt="${p.title}" class="w-full h-full object-cover" />
+                      <img src="${resolvePrintImgSrc(thumbImg)}" alt="${p.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: cover; display: block;" class="w-full h-full object-cover" />
                       <span class="absolute top-1 left-1 bg-stone-900 text-white font-mono font-black text-[11px] px-1.5 py-0.5 leading-none">
                         0${idx + 1}
                       </span>
@@ -3397,8 +3496,8 @@
                 </div>
 
                 <!-- 중앙 대형 3D 이미지 영역 (154mm 고해상도 전체 채움 - 16:9 와이드스크린 꽉 채움) -->
-                <div class="my-1.5 bg-stone-950 border border-stone-800 flex items-center justify-center overflow-hidden" style="height: 154mm;">
-                  <img src="${r.image}" alt="${r.title || p.title}" class="w-full h-full object-cover" />
+                <div class="my-1.5 bg-stone-950 border border-stone-800 flex items-center justify-center overflow-hidden" style="width: 100%; height: 154mm;">
+                  <img src="${resolvePrintImgSrc(r.image)}" alt="${r.title || p.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: cover; display: block;" class="w-full h-full object-cover" />
                 </div>
 
                 <!-- 하단 정보 바 -->
@@ -3444,8 +3543,8 @@
                 </div>
 
                 <!-- 중앙 대형 2D CAD 도면 영역 (154mm 상세 치수 가독성 확보) -->
-                <div class="my-1.5 bg-white border border-stone-300 flex items-center justify-center overflow-hidden p-2" style="height: 154mm;">
-                  <img src="${d.image}" alt="${d.title}" class="w-full h-full object-contain" />
+                <div class="my-1.5 bg-white border border-stone-300 flex items-center justify-center overflow-hidden p-2" style="width: 100%; height: 154mm;">
+                  <img src="${resolvePrintImgSrc(d.image)}" alt="${d.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: contain; display: block;" class="w-full h-full object-contain" />
                 </div>
 
                 <!-- 하단 정보 바 -->
@@ -3472,10 +3571,11 @@
         dynamicStyle.innerHTML = `
           @media print {
             @page { size: A4 portrait; margin: 8mm 10mm; }
+            * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal { display: none !important; }
-            #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #print-prep-banner { display: none !important; }
+            #print-area { position: static !important; left: auto !important; top: auto !important; opacity: 1 !important; display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: white !important; }
             .resume-card-page {
               width: 100% !important;
               height: 278mm !important;
@@ -3702,9 +3802,35 @@
         `;
       }
 
+      // display:none 상태에서는 브라우저가 이미지를 디코딩하지 않고 print()를 띄우는 현상 방지
+      printArea.classList.remove('hidden');
+      printArea.classList.add('is-preparing');
+
+      const { failed } = await waitForPrintImages(printArea, type === 'portfolio');
+      updatePrintPrepBanner(false);
+
+      if (failed > 0 && typeof showModeToast === 'function') {
+        showModeToast(false, `⚠️ 일부 이미지(${failed}장)를 불러오지 못했습니다. GitHub 저장소 assets 폴더 업로드 여부를 확인해 주세요.`);
+      }
+
+      const cleanupPrintArea = () => {
+        printArea.classList.remove('is-preparing');
+        printArea.classList.add('hidden');
+        window.__isGeneratingPdf = false;
+      };
+      window.addEventListener('afterprint', cleanupPrintArea, { once: true });
+
+      window.print();
       setTimeout(() => {
-        window.print();
-      }, 250);
+        window.__isGeneratingPdf = false;
+      }, 1500);
+      } catch (err) {
+        console.error('generatePDF error:', err);
+        updatePrintPrepBanner(false);
+        printArea.classList.remove('is-preparing');
+        printArea.classList.add('hidden');
+        window.__isGeneratingPdf = false;
+      }
     }
 
     // ========================================================
